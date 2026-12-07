@@ -1,0 +1,24 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class TargetType(str, Enum):
+    """The type of target for the route."""
+
+    GATEWAY = "GATEWAY"
+    CARRIER_GATEWAY = "CARRIER_GATEWAY"
+    INSTANCE = "INSTANCE"
+    LOCAL_GATEWAY = "LOCAL_GATEWAY"
+    NAT_GATEWAY = "NAT_GATEWAY"
+    NETWORK_INTERFACE = "NETWORK_INTERFACE"
+    VPC_ENDPOINT = "VPC_ENDPOINT"
+    VPC_PEERING_CONNECTION = "VPC_PEERING_CONNECTION"
+    EGRESS_ONLY_INTERNET_GATEWAY = "EGRESS_ONLY_INTERNET_GATEWAY"
+    TRANSIT_GATEWAY = "TRANSIT_GATEWAY"
+
+    __str__ = str.__str__
+
+
+TargetTypeOrStr: TypeAlias = Annotated[TargetType | str, open_enum_validator(TargetType)]
